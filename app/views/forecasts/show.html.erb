@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Weather Forecast</title>
+    <%= stylesheet_link_tag "forecast_show", media: "all" %>
+  </head>
+  <body>
+    <div class="forecast-container">
+      <div class="forecast-card">
+        <div class="header-section">
+          <img src="https://cdn-icons-png.flaticon.com/512/1163/1163661.png" alt="Weather Logo" class="logo">
+          <h1>Forecast for <%= @forecast[:city] %></h1>
+        </div>
+
+        <div class="weather-icon">
+          <% if @forecast[:icon].present? %>
+            <img src="https://openweathermap.org/img/wn/<%= @forecast[:icon] %>@4x.png" alt="Weather icon">
+          <% else %>
+            <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="Default weather icon">
+          <% end %>
+        </div>
+
+        <div class="details">
+          <p><strong>🌡️ Temperature:</strong> <%= @forecast[:temperature] %>°C</p>
+          <p><strong>⬆️ High:</strong> <%= @forecast[:temp_max] %>°C</p>
+          <p><strong>⬇️ Low:</strong> <%= @forecast[:temp_min] %>°C</p>
+          <p><strong>☁️ Condition:</strong> <%= @forecast[:description].capitalize %></p>
+        </div>
+
+        <div class="cache-status" style="color:<%= @from_cache ? '#38b000' : '#555' %>">
+          <%= @from_cache ? "Data loaded from cache ✅" : "Fresh data fetched from API 🔄" %>
+        </div>
+
+        <div class="back-link">
+          <%= link_to "🔍 Search another address", root_path, class: "btn-back" %>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

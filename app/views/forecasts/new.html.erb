@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Weather Forecast</title>
+    <%= stylesheet_link_tag "forecast", media: "all" %>
+  </head>
+  <body>
+    <div class="weather-container">
+      <div class="card">
+        <div class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/1163/1163624.png" alt="Weather Icon">
+        </div>
+        <h1>Weather Forecast</h1>
+
+        <%= form_with url: forecasts_path, method: :post, local: true, class: "forecast-form" do |form| %>
+          <div class="form-group">
+            <%= form.label :address, "Enter Address" %>
+            <%= form.text_field :address, placeholder: "e.g., Cupertino, CA", required: true, class: "input-field" %>
+          </div>
+
+          <div class="button-container">
+            <%= form.submit "Get Forecast", class: "submit-button" %>
+          </div>
+        <% end %>
+
+        <% if flash[:alert] %>
+          <p class="alert"><%= flash[:alert] %></p>
+        <% end %>
+      </div>
+    </div>
+  </body>
+</html>
+
