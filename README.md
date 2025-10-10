@@ -1,24 +1,15 @@
-# README
+# Rails Weather Forecast Assessment
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is a Rails application for weather forecasts.
 
-Things you may want to cover:
+## Features
+- Accepts an address or ZIP as input
+- Retrieves forecast data from OpenWeather API
+- Caches results for 30 minutes
+- Displays if result is pulled from cache
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Setup
+1. `bundle install`
+2. Create `.env` file with `OPENWEATHER_API_KEY`
+3. `rails db:setup`
+4. `rails s` to start the server
